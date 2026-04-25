@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OH Bay — My Reading Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #2b2118;
+    --paper: #fffaf0;
+    --sun: #ffb800;
+    --sea: #2ec4d6;
+    --coral: #ff6b6b;
+    --leaf: #4caf50;
+    --sky: #5b8def;
+  }
+
+  html, body {
+    background: #e8e3d8;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: var(--paper);
+    padding: 14mm 16mm;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,184,0,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(46,196,214,0.08) 0%, transparent 40%);
+  }
+
+  /* ===== Title ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 6mm;
+    position: relative;
+  }
+
+  .kicker {
+    font-family: 'Caveat', cursive;
+    font-size: 20pt;
+    color: var(--coral);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 1mm;
+  }
+
+  .title {
+    font-size: 38pt;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .title .o { color: var(--sun); }
+  .title .h { color: var(--sea); }
+  .title .b { color: var(--coral); }
+
+  .subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 16pt;
+    color: var(--sea);
+    margin-top: 1mm;
+    transform: rotate(1deg);
+    display: inline-block;
+  }
+
+  /* ===== Decorative top corners ===== */
+  .corner-deco {
+    position: absolute;
+    font-size: 24pt;
+    opacity: 0.85;
+  }
+  .corner-tl { top: 4mm; left: 6mm; transform: rotate(-15deg); }
+  .corner-tr { top: 6mm; right: 8mm; transform: rotate(20deg); }
+
+  /* ===== Reading Cards ===== */
+  .card {
+    background: white;
+    border: 2.5px solid var(--ink);
+    border-radius: 13px;
+    padding: 5mm 6mm;
+    margin-bottom: 4mm;
+    position: relative;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .card-num {
+    position: absolute;
+    top: -6mm;
+    left: -3mm;
+    width: 11mm;
+    height: 11mm;
+    border-radius: 50%;
+    border: 2.5px solid var(--ink);
+    background: var(--sun);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16pt;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .card:nth-child(odd) .card-num { background: var(--sun); }
+  .card:nth-child(even) .card-num { background: var(--sea); color: white; }
+
+  .line {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: 1mm;
+  }
+
+  .line:last-child { margin-bottom: 0; }
+
+  /* ===== Highlight words ===== */
+  .pop { font-weight: 700; color: var(--coral); }
+  .blue { color: var(--sea); font-weight: 700; }
+  .yellow {
+    background: var(--sun);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .red { color: var(--coral); font-weight: 700; }
+  .green { color: var(--leaf); font-weight: 700; }
+  .skyblue { color: var(--sky); font-weight: 700; }
+
+  .stairs {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--coral);
+  }
+  .stairs .s1 { display: inline-block; transform: translateY(0); }
+  .stairs .s2 { display: inline-block; transform: translateY(-3px); }
+  .stairs .s3 { display: inline-block; transform: translateY(-6px); }
+
+  .yum {
+    font-family: 'Caveat', cursive;
+    font-size: 21pt;
+    color: var(--sun);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .emoji {
+    font-size: 14pt;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    margin-top: 5mm;
+    text-align: center;
+    padding: 4mm;
+    border-top: 2px dashed var(--ink);
+  }
+
+  .footer-title {
+    font-family: 'Caveat', cursive;
+    font-size: 18pt;
+    color: var(--ink);
+    margin-bottom: 2mm;
+  }
+
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 7mm;
+    margin-top: 2mm;
+  }
+
+  .star {
+    width: 11mm;
+    height: 11mm;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13pt;
+    color: #ddd;
+  }
+
+  .signature {
+    margin-top: 3mm;
+    font-family: 'Caveat', cursive;
+    font-size: 15pt;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .signature span {
+    border-bottom: 1.5px solid var(--ink);
+    min-width: 38mm;
+    padding-bottom: 1mm;
+    text-align: center;
+  }
+
+  /* ===== Print rules ===== */
+  @media print {
+    html, body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 100%;
+      height: 100vh;
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <span class="corner-deco corner-tl">☀️</span>
+  <span class="corner-deco corner-tr">🌊</span>
+
+  <div class="header">
+    <div class="kicker">My English Reading ~</div>
+    <h1 class="title"><span class="o">O</span><span class="h">H</span> <span class="b">Bay!</span></h1>
+    <div class="subtitle">Let's read together! 🎡</div>
+  </div>
+
+  <!-- Card 1 -->
+  <div class="card">
+    <div class="card-num">1</div>
+    <div class="line">Hi! I'm <span class="pop">Mu Yushu</span>. <span class="emoji">👋</span></div>
+    <div class="line">I'm in <span class="blue">Class 4</span>, <span class="blue">Grade 1</span>.</div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card">
+    <div class="card-num">2</div>
+    <div class="line">Today, come to <span class="pop">OH Bay</span> with me! <span class="emoji">🚶‍♂️</span></div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card">
+    <div class="card-num">3</div>
+    <div class="line">OH Bay is in <span class="blue">Shenzhen</span>, by the <span class="blue">sea</span>. <span class="emoji">🌊</span></div>
+    <div class="line">Look! A <span class="pop">big</span> Ferris wheel! <span class="emoji">🎡</span></div>
+    <div class="line">It goes <span class="stairs"><span class="s1">up,</span> <span class="s2">up,</span> <span class="s3">up</span></span> — so <span class="pop">high</span>!</div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="card">
+    <div class="card-num">4</div>
+    <div class="line">I come here with <span class="pop">Mom</span> and <span class="pop">Dad</span>. <span class="emoji">👨‍👩‍👦</span></div>
+    <div class="line">We <span class="green">walk</span>. We <span class="green">play</span>. We <span class="green">eat</span> good food.</div>
+    <div class="line"><span class="yum">Yum, yum, yum!</span> <span class="emoji">🍦</span></div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="card">
+    <div class="card-num">5</div>
+    <div class="line">At night, the lights go on. <span class="emoji">✨</span></div>
+    <div class="line"><span class="red">Red</span>, <span class="yellow">yellow</span>, <span class="skyblue">blue</span> — so pretty!</div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="card">
+    <div class="card-num">6</div>
+    <div class="line">I <span class="pop">love</span> OH Bay! <span class="emoji">❤️</span></div>
+    <div class="line">Come and see. <span class="blue">Bye-bye!</span> <span class="emoji">👋</span></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-title">How many times did I read it? ⭐</div>
+    <div class="stars">
+      <div class="star">1</div>
+      <div class="star">2</div>
+      <div class="star">3</div>
+      <div class="star">4</div>
+      <div class="star">5</div>
+    </div>
+    <div class="signature">
+      <span>Date: </span>
+      <span>Mood: 😊 😎 🤩</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
