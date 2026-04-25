@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build oh-bay-mc.html by inlining audio-data.js into a Minecraft-themed template."""
+"""Build index.html by inlining audio-data.js into a Minecraft-themed template."""
 
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-AUDIO_JS = (ROOT / "audio-data.js").read_text()
-OUT = ROOT / "oh-bay-mc.html"
+ROOT = Path(__file__).parent.parent
+AUDIO_JS = (ROOT / "src" / "audio-data.js").read_text()
+OUT = ROOT / "index.html"
 
 HEAD = r"""<!DOCTYPE html>
 <html lang="en">

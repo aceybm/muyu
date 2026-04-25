@@ -14,18 +14,18 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "video_build"
 OUT_DIR.mkdir(exist_ok=True)
-AUDIO_DIR = ROOT / "audio"
+AUDIO_DIR = ROOT / "src" / "audio"
 FINAL = ROOT / "oh-bay-mc.mp4"
 
 W, H = 720, 1280
 GAP_S = 1.0
 REPEATS = 3
 
-PRESS = str(ROOT / "fonts" / "PressStart2P.ttf")
-VT323 = str(ROOT / "fonts" / "VT323.ttf")
+PRESS = str(ROOT / "src" / "fonts" / "PressStart2P.ttf")
+VT323 = str(ROOT / "src" / "fonts" / "VT323.ttf")
 
 # Colors (Minecraft palette)
 SKY = (135, 206, 235)

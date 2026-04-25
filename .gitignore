@@ -1,5 +1,7 @@
 video_build/
-fonts/
+src/fonts/
+raw/
 __pycache__/
 *.pyc
 .DS_Store
+.ruff_cache/
